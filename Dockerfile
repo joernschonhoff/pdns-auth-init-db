@@ -1,4 +1,4 @@
-FROM alpine:3.24.3@sha256:1b7232cda4ca3dc20b5d1247bdc9bfb631f2661d15d323bdd6fccc035ed1a9e7 AS downloader
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS downloader
 ARG PDNS_AUTH_VERSION
 
 WORKDIR /src
@@ -13,7 +13,7 @@ WORKDIR /src/pdns-${PDNS_AUTH_VERSION}
 RUN mkdir /runtime \
     && find . -type f -name "schema.*.sql" -exec cp {} /runtime/ \;
 
-FROM alpine:3.24.3@sha256:1b7232cda4ca3dc20b5d1247bdc9bfb631f2661d15d323bdd6fccc035ed1a9e7 AS runtime
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime
 
 RUN apk update \
     && apk add --no-cache \
